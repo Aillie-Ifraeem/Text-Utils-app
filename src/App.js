@@ -1,9 +1,15 @@
 
 import './App.css';
 import { TextForm } from './components/TextForm'
+import {About} from './components/About'
 import { Navbar } from './components/Navbar';
 import React, { useState } from 'react'
 import { Alert } from './components/Alert';
+import {
+  Routes,
+  Route,
+  Link
+} from "react-router-dom";
 
 
 function App() {
@@ -48,9 +54,11 @@ function App() {
 
       <Alert alert={alert}/>
 
-      <TextForm showAlert={showAlert} heading = "Enter the text to analyze" textAreaColor={textAreaColor}/>
-
-      {/* <About/> */}
+      <Routes>
+      <Route path='/' element ={ <TextForm showAlert={showAlert} heading = "Enter the text to analyze" textAreaColor={textAreaColor}/>} />
+      <Route path='/about' element={<About />} />
+      
+      </Routes>
         </div>  
       
     </>
